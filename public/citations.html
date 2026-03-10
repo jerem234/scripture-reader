@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Translations & Citations — Scripture Reader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .citations-intro {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      max-width: 540px;
+      margin-bottom: 40px;
+    }
+
+    .translation-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 48px;
+    }
+
+    .translation-item {
+      background: var(--surface);
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .translation-item:last-child { border-bottom: none; }
+
+    .translation-item:hover { background: var(--bg); }
+
+    .translation-top {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .translation-abbr {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .translation-name {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+    }
+
+    .translation-copyright {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      line-height: 1.65;
+    }
+
+    .translation-copyright a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .translation-copyright a:hover { text-decoration: underline; }
+
+    .section-heading {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .api-credit {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .api-credit a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .api-credit a:hover { text-decoration: underline; }
+
+    .page-title {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .page-subtitle {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+      margin-bottom: 32px;
+    }
+    .back-link {
+  display: inline-block;
+  font-size: 1rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-bottom: 20px;
+  transition: color 160ms ease;
+}
+
+.back-link:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Scripture Reader</h1>
+  <span>Reading Time Calculator</span>
+  <nav>
+  <a href="citations.html" class="active">Translations &amp; Citations</a>
+</nav>
+</header>
+
+<main>
+  <a href="index.html" class="back-link">← Back</a>
+  <div class="page-title">Translations &amp; Citations</div>
+  <div class="page-subtitle">Copyright &amp; Licensing Information</div>
+
+  <p class="citations-intro">
+    Scripture Reader uses Bible text provided through the
+    <a href="https://scripture.api.bible" target="_blank" style="color:var(--accent);text-decoration:none;">API.Bible</a>
+    platform. The following translations are available within the app.
+    Each publisher retains full copyright over their respective text.
+    This tool does not reproduce or distribute Bible text beyond
+    what is permitted under each translation's terms of use.
+  </p>
+
+  <div class="section-heading">English Translations</div>
+
+  <div class="translation-list">
+
+    <div class="translation-item">
+      <div class="translation-top">
+        <span class="translation-abbr">ESV</span>
+        <span class="translation-name">English Standard Version</span>
+      </div>
+      <div class="translation-copyright">
+        The Holy Bible, English Standard Version. ESV® Text Edition: 2016.
+        Copyright © 2001 by Crossway Bibles, a publishing ministry of Good News Publishers.
+        The ESV text may be quoted (in written, visual, or electronic form) up to and inclusive
+        of five hundred (500) verses without express written permission of the publisher.
+        <a href="https://www.crossway.org/support/esv-bible-permissions/" target="_blank">crossway.org</a>
+      </div>
+    </div>
+
+    <div class="translation-item">
+      <div class="translation-top">
+        <span class="translation-abbr">KJV</span>
+        <span class="translation-name">King James Version</span>
+      </div>
+      <div class="translation-copyright">
+        The King James Version (KJV) of the Holy Bible is in the public domain in the United States
+        and most of the world. The KJV is Crown Copyright in the United Kingdom; rights are administered
+        by Cambridge University Press.
+        <a href="https://www.cambridge.org/bibles/about/rights-and-permissions/" target="_blank">cambridge.org</a>
+      </div>
+    </div>
+
+    <div class="translation-item">
+      <div class="translation-top">
+        <span class="translation-abbr">NIV</span>
+        <span class="translation-name">New International Version</span>
+      </div>
+      <div class="translation-copyright">
+        Holy Bible, New International Version®, NIV® Copyright © 1973, 1978, 1984, 2011 by
+        Biblica, Inc.® Used by permission. All rights reserved worldwide.
+        The NIV® text may be quoted in any form (written, visual, electronic or audio), up to and
+        inclusive of five hundred (500) verses without the express written permission of the publisher.
+        <a href="https://www.biblica.com/terms-of-use/" target="_blank">biblica.com</a>
+      </div>
+    </div>
+
+    <div class="translation-item">
+      <div class="translation-top">
+        <span class="translation-abbr">NASB</span>
+        <span class="translation-name">New American Standard Bible</span>
+      </div>
+      <div class="translation-copyright">
+        New American Standard Bible®, Copyright © 1960, 1971, 1977, 1995, 2020 by
+        The Lockman Foundation. All rights reserved.
+        <a href="https://www.lockman.org/permissions-faqs/" target="_blank">lockman.org</a>
+      </div>
+    </div>
+
+    <div class="translation-item">
+      <div class="translation-top">
+        <span class="translation-abbr">NLT</span>
+        <span class="translation-name">New Living Translation</span>
+      </div>
+      <div class="translation-copyright">
+        Holy Bible, New Living Translation, copyright © 1996, 2004, 2015 by Tyndale House Foundation.
+        Used by permission of Tyndale House Publishers, Inc., Carol Stream, Illinois 60188.
+        All rights reserved.
+        <a href="https://www.tyndale.com/permissions" target="_blank">tyndale.com</a>
+      </div>
+    </div>
+
+    <div class="translation-item">
+      <div class="translation-top">
+        <span class="translation-abbr">WEB</span>
+        <span class="translation-name">World English Bible</span>
+      </div>
+      <div class="translation-copyright">
+        The World English Bible (WEB) is a public domain translation of the Holy Bible.
+        It is based on the American Standard Version of the Holy Bible first published in 1901,
+        the Biblia Hebraica Stuttgartensia Old Testament, and the Greek Majority Text New Testament.
+        <a href="https://worldenglish.bible" target="_blank">worldenglish.bible</a>
+      </div>
+    </div>
+
+    <div class="translation-item">
+      <div class="translation-top">
+        <span class="translation-abbr">ASV</span>
+        <span class="translation-name">American Standard Version</span>
+      </div>
+      <div class="translation-copyright">
+        The American Standard Version (ASV) of the Holy Bible was first published in 1901.
+        It is in the public domain in the United States.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-heading">Bible Text API</div>
+
+  <div class="api-credit">
+    Bible text is delivered through <a href="https://scripture.api.bible" target="_blank">API.Bible</a>,
+    a service provided by the American Bible Society. Scripture Reader does not store or redistribute
+    Bible text — all content is retrieved in real time per user request in accordance with each
+    translation's permitted use terms.
+    <br><br>
+    American Bible Society · 101 North Independence Mall East · Philadelphia, PA 19106 ·
+    <a href="https://americanbible.org" target="_blank">americanbible.org</a>
+  </div>
+
+</main>
+
+<script>
+  // Mark the citations nav link as active
+  document.querySelectorAll('header nav a').forEach(a => {
+    a.classList.toggle('active', a.pathname === window.location.pathname);
+  });
+</script>
+
+</body>
+</html>

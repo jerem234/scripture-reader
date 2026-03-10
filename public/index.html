@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scripture Reader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <h1>Scripture Reader</h1>
+  <span>Reading Time Calculator</span>
+  <nav>
+    <a href="citations.html">Translations &amp; Citations</a>
+  </nav>
+</header>
+
+<main>
+
+  <section id="search-section">
+
+    <!-- Version -->
+    <div class="field-group">
+      <label class="field-label">Version</label>
+      <select id="bible-select" disabled>
+        <option value="">Loading Bible versions…</option>
+      </select>
+    </div>
+
+    <!-- Book grid -->
+    <div class="field-group">
+      <label class="field-label">Book</label>
+      <div id="book-grid" class="picker-grid picker-grid--books disabled">
+        <div class="picker-placeholder">Select a version first…</div>
+      </div>
+    </div>
+
+    <!-- Range -->
+    <div class="range-block">
+
+      <div class="range-col">
+        <label class="field-label">From — Chapter</label>
+        <div id="chapter-from-grid" class="picker-grid picker-grid--chapters disabled">
+          <div class="picker-placeholder">Select a book…</div>
+        </div>
+        <label class="field-label" style="margin-top:14px;">From — Verse <span class="optional">(optional)</span></label>
+        <div id="verse-from-grid" class="picker-grid picker-grid--verses disabled">
+          <div class="picker-placeholder">Select a chapter…</div>
+        </div>
+      </div>
+
+      <div class="range-arrow">→</div>
+
+      <div class="range-col">
+        <label class="field-label">To — Chapter</label>
+        <div id="chapter-to-grid" class="picker-grid picker-grid--chapters disabled">
+          <div class="picker-placeholder">Select a book…</div>
+        </div>
+        <label class="field-label" style="margin-top:14px;">To — Verse <span class="optional">(optional)</span></label>
+        <div id="verse-to-grid" class="picker-grid picker-grid--verses disabled">
+          <div class="picker-placeholder">Select a chapter…</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div id="search-error" class="error-msg" style="display:none;"></div>
+
+    <button id="analyze-btn" class="btn-analyze" disabled>
+      <span id="analyze-label">Calculate Reading Time</span>
+      <span id="analyze-spinner" class="spinner" style="display:none;"></span>
+    </button>
+
+  </section>
+
+  <!-- Idle -->
+  <div id="idle-state">
+    <span class="idle-glyph">✦</span>
+    <p>Select a passage above to see<br>reading time and build a schedule.</p>
+  </div>
+
+  <!-- Results -->
+  <div id="results">
+
+    <div class="result-header">
+      <div class="passage-ref" id="passage-ref"></div>
+      <div class="passage-meta" id="passage-meta"></div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-words">—</div>
+        <div class="stat-label">Words</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-verses">—</div>
+        <div class="stat-label">Verses</div>
+      </div>
+      <div class="stat-card accent">
+        <div class="stat-value" id="stat-time">—</div>
+        <div class="stat-label">Reading Time</div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="schedule-intro">I want to read this in…</div>
+
+    <div class="timeframe-inputs">
+      <div class="tf-input-group">
+        <input type="number" id="tf-months" min="0" value="0" />
+        <label for="tf-months">Months</label>
+      </div>
+      <div class="tf-sep">+</div>
+      <div class="tf-input-group">
+        <input type="number" id="tf-weeks" min="0" value="0" />
+        <label for="tf-weeks">Weeks</label>
+      </div>
+      <div class="tf-sep">+</div>
+      <div class="tf-input-group">
+        <input type="number" id="tf-days" min="1" value="7" />
+        <label for="tf-days">Days</label>
+      </div>
+    </div>
+
+    <div class="tf-summary" id="tf-summary"></div>
+
+    <div id="schedule-area"></div>
+
+  </div>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
